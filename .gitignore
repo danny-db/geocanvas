@@ -1,0 +1,10 @@
+decisions.tsv
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.databricks/
+# Your workspace's own values: never commit hosts, ids or schemas
+*.local.yml
+*.local.sql
+local.env

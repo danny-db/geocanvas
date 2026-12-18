@@ -1,0 +1,6 @@
+fastapi==0.168.0
+uvicorn==0.56.0
+databricks-sdk==0.178.0
+pydantic==2.14.4
+sqlglot==30.40.0
+requests>=2.31

@@ -1,0 +1,80 @@
+bundle:
+  name: geocanvas
+
+# Your own targets (workspace host, warehouse, schema) can live in a gitignored *.local.yml file next to
+# this one, so workspace details never reach the repository. See DEPLOY.md.
+include:
+  - "*.local.yml"
+
+# Every workspace-specific value is a variable, so GeoCanvas deploys to any workspace with
+# `databricks bundle deploy -p <profile> --var warehouse_id=... --var write_schema=... --var search_catalogs=...`
+# and no code change.
+variables:
+  warehouse_id:
+    description: SQL warehouse that runs every GeoCanvas query, as the signed-in user
+  write_schema:
+    description: catalog.schema that holds the demo layers, writer outputs and saved workflows
+  serving_endpoint:
+    description: Foundation Model API chat endpoint for the agent
+    default: databricks-claude-opus-5-5
+  fallback_endpoint:
+    description: Endpoint the agent retries once if the primary times out or fails
+    default: databricks-claude-sonnet-5-5
+  search_catalogs:
+    description: Catalogs the agent's table search looks in, comma separated
+
+sync:
+  include:
+    - app/frontend/dist/**
+  exclude:
+    - app/frontend/node_modules/**
+    - app/frontend/src/**
+    - app/frontend/*.json
+    - app/frontend/*.ts
+    - app/frontend/index.html
+    - "**/__pycache__/**"
+    - .venv/**
+
+resources:
+  apps:
+    geocanvas:
+      name: geocanvas
+      description: "Drag-and-drop geospatial workflows with an agent, compiled to Databricks spatial SQL"
+      source_code_path: ./app
+      # The bundle config is the app's runtime config; it replaces any app.yaml at deploy time.
+      config:
+        command: [uvicorn, geocanvas.main:app, --app-dir, backend, --host, 0.0.0.0, --port, "8000"]
+        env:
+          - name: DATABRICKS_WAREHOUSE_ID
+            value_from: sql-warehouse
+          - name: GEOCANVAS_SERVING_ENDPOINT
+            value_from: serving-endpoint
+          - name: GEOCANVAS_FALLBACK_ENDPOINT
+            value: ${var.fallback_endpoint}
+          - name: GEOCANVAS_WRITE_SCHEMA
+            value: ${var.write_schema}
+          - name: GEOCANVAS_SEARCH_CATALOGS
+            value: ${var.search_catalogs}
+      resources:
+        - name: sql-warehouse
+          description: Runs every GeoCanvas query, as the signed-in user
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: serving-endpoint
+          description: The agent's model
+          serving_endpoint:
+            name: ${var.serving_endpoint}
+            permission: CAN_QUERY
+        - name: serving-endpoint-fallback
+          description: The agent's fallback model
+          serving_endpoint:
+            name: ${var.fallback_endpoint}
+            permission: CAN_QUERY
+      # Queries run as the user (on-behalf-of). The app's service principal only calls the model.
+      user_api_scopes:
+        - sql
+
+targets:
+  dev:
+    default: true   # the workspace comes from your CLI profile: -p <profile>
