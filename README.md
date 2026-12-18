@@ -4,7 +4,9 @@ GeoCanvas is a Databricks App for building geospatial data transformations on a 
 
 The workflow model follows the one FME users know: readers, transformers with named input and output ports, passed and failed outputs, live link counts and per-port inspection. It is built from FME's public documentation and uses none of its names, marks or assets. Every workflow compiles to plain Databricks spatial SQL, one CTE per port, which you can read, copy and schedule without GeoCanvas.
 
-![The agent building a workflow and shading the map](docs/screenshot-agent.png)
+[![Walkthrough video: GeoCanvas, by hand and with the agent (3 min 8 s)](docs/walkthrough-thumbnail.jpg)](https://youtu.be/hj0xfLBPFTc)
+
+The [3-minute walkthrough](https://youtu.be/hj0xfLBPFTc) builds a workflow by hand, inspects it, lets the agent extend it and shade the map, undoes the agent's turn, then adds a writer and exports the SQL.
 
 ## How it works
 
