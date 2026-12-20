@@ -34,6 +34,10 @@ Distances in metres work on any coordinate system. On longitude and latitude dat
 
 Each transformer is one file in `app/backend/geocanvas/catalog/transformers/`. To add one, copy the shape of `buffer.py` and follow `design/TRANSFORMER_RECIPE.md`. The palette, parameter form, agent reference and warehouse test all derive from that one file.
 
+## GeoCanvas and Lakeflow Designer
+
+[Lakeflow Designer](https://docs.databricks.com/aws/en/designer/what-is-lakeflow-designer) is the visual canvas for data preparation on Databricks, and the place to start for most visual pipelines. Its Geospatial operator covers common location tasks such as spatial joins, nearest features and H3 grids. GeoCanvas is narrower. It is aimed at GIS specialists, often coming from FME, whose work is mostly geometry. Buffers, clipping, reprojection, simplification and geometry repair are named transformers, coordinate systems are tracked through the workflow, and every port opens on a map. Both read and write Unity Catalog tables with Databricks spatial SQL, so the two work side by side. GeoCanvas is a sample app, not a supported Databricks product.
+
 ## Run it locally
 
 ```
