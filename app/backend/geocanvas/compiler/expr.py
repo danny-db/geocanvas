@@ -47,9 +47,14 @@ class TypedExpr:
 
 
 def _function_name(node: exp.Func) -> str:
+    """The function's name in the SQL Databricks runs. sqlglot parses some calls into its own classes, such as year(d)
+    into Year(TsOrDsToDate(d)) and lpad into Pad, whose class names (TS_OR_DS_TO_DATE, PAD) nobody typed and the
+    registry doesn't list; rendered, they are YEAR(d) and LPAD(...). 22 listed functions failed this way until
+    2026-12-21, year, month, day and date_add among them."""
     if isinstance(node, exp.Anonymous):
         return str(node.name)
-    return node.sql_name()
+    head = node.sql(dialect="databricks").split("(", 1)[0].strip()
+    return head if head.replace("_", "").isalnum() else node.sql_name()
 
 
 def validate_expression(text: str, rel: Rel) -> TypedExpr:

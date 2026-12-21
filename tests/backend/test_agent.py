@@ -303,6 +303,30 @@ def test_the_state_marks_the_nodes_the_agent_added():
     assert "(you added this)" not in system_prompt(CATALOG, cw).split("## Current workflow", 1)[1]
 
 
+def test_the_state_says_when_the_agent_built_everything():
+    # Built on an empty canvas, the agent's note before previewing read "the workflow is already in place" (3 of 11
+    # turns on 2026-12-21): the header then told it the unmarked nodes were "on the canvas already", and there were none.
+    cw = compiled({
+        "fatal": {"kind": "read_table", "params": {"table": "danny_catalog.geocanvas.vic_road_crashes"}},
+        "sa2": {"kind": "read_table", "params": {"table": "danny_catalog.geocanvas.vic_sa2"}},
+    })
+    state = system_prompt(CATALOG, cw, {"fatal", "sa2"}).split("## Current workflow", 1)[1]
+    assert "You added every node below with your own apply_edits calls." in state
+    assert "already" not in state
+    assert state.count("(you added this)") == 2
+
+
+def test_the_edit_result_says_which_nodes_it_created():
+    # The freshest context the model reads before its next note: it must say the nodes are new.
+    created = ToolMessage(call_id="toolu_1", name="apply_edits", ok=True, result={"applied": True, "created": ["fatal", "sa2"], "errors": []})
+    text = agent._render_result(created, full=True)
+    assert text.startswith("Applied. This call created fatal, sa2, which did not exist before it.")
+    assert '"created":["fatal","sa2"]' in text.replace(" ", "")
+    # an edit that only changed existing nodes says nothing about creating them
+    changed = ToolMessage(call_id="toolu_2", name="apply_edits", ok=True, result={"applied": True, "created": [], "errors": []})
+    assert "This call created" not in agent._render_result(changed, full=True)
+
+
 def test_agent_turn_marks_its_own_nodes_in_the_system_prompt():
     wf = {"id": str(uuid.uuid4()), "nodes": {"sa2": {"kind": "read_table", "params": {"table": "danny_catalog.geocanvas.vic_sa2"}}}}
     req = AgentTurnRequest.model_validate({"workflow": wf, "messages": [
