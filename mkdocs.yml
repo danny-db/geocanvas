@@ -1,0 +1,133 @@
+# User guide site (GitHub Pages). Source: the Markdown pages in docs/.
+# Build locally:  pip install "mkdocs<2" "mkdocs-material>=9.5,<10" mdx-truly-sane-lists "mkdocs-glightbox>=0.4,<1" && mkdocs serve
+# Screenshots:    node scripts/docs_screenshots.mjs <app url> --token-profile <profile>
+site_name: GeoCanvas User Guide
+site_description: Build geospatial workflows on a canvas, by hand or with an agent, and run them as Databricks spatial SQL. A plain-language guide for GIS analysts.
+site_url: https://danny-db.github.io/geocanvas/
+repo_url: https://github.com/danny-db/geocanvas
+repo_name: danny-db/geocanvas
+edit_uri: edit/main/docs/
+copyright: Not an official Databricks product
+
+docs_dir: docs
+exclude_docs: |
+  architecture.html
+  screenshot-canvas.png
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+plugins:
+  - search
+  - glightbox:            # click a screenshot to see it full size
+      zoomable: true
+      skip_classes: [no-zoom]
+
+hooks:
+  - mkdocs_hooks.py
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - mdx_truly_sane_lists:     # nested lists indented like on GitHub (2-3 spaces)
+      nested_indent: 3
+
+nav:
+  - Home: README.md
+  - Getting started:
+      - Find your way around: 01-find-your-way-around.md
+      - Build your first workflow: 02-first-workflow.md
+      - Run and inspect results: 03-run-and-inspect.md
+  - Working with workflows:
+      - Settings and expressions: 04-settings-and-expressions.md
+      - Coordinate systems and units: 05-coordinate-systems.md
+      - Work with the agent: 06-agent.md
+      - Save, write tables and export SQL: 07-save-write-export.md
+  - Transformers:
+      - All transformers: transformers/README.md
+      - Sources:
+          - Create Features: transformers/create_features.md
+          - Read Table: transformers/read_table.md
+      - Attributes:
+          - Calculate: transformers/calculate.md
+          - Keep Attributes: transformers/keep_attributes.md
+          - Number Rows: transformers/number_rows.md
+          - Remove Attributes: transformers/remove_attributes.md
+          - Rename Attributes: transformers/rename_attributes.md
+      - Filters and routing:
+          - Filter by Location: transformers/filter_by_location.md
+          - Remove Duplicates: transformers/remove_duplicates.md
+          - Route by Conditions: transformers/route_by_conditions.md
+          - Sample Rows: transformers/sample_rows.md
+          - Split by Geometry Type: transformers/split_by_geometry_type.md
+          - Split by Value: transformers/split_by_value.md
+          - Test Condition: transformers/test_condition.md
+      - Aggregate:
+          - Summary Statistics: transformers/summary_statistics.md
+      - Joins:
+          - Join: transformers/join.md
+          - Nearest Neighbour: transformers/nearest_neighbour.md
+          - Spatial Join: transformers/spatial_join.md
+      - Geometry:
+          - Buffer: transformers/buffer.md
+          - Centre Point: transformers/centre_point.md
+          - Clip: transformers/clip.md
+          - Dissolve: transformers/dissolve.md
+          - Explode Parts: transformers/explode_parts.md
+          - Hull: transformers/hull.md
+          - Reproject: transformers/reproject.md
+          - Set Coordinate System: transformers/set_crs.md
+          - Simplify: transformers/simplify.md
+          - Validate Geometry: transformers/validate_geometry.md
+      - Measure:
+          - Measure: transformers/measure.md
+      - Grids:
+          - H3 Cells: transformers/h3_cells.md
+      - Outputs:
+          - Write Table: transformers/write_table.md
+  - Help and reference:
+      - Troubleshooting: 08-troubleshooting.md
+      - GeoCanvas and Lakeflow Designer: 09-lakeflow-designer.md
+      - For administrators: 10-for-administrators.md
+      - Functions you can use: 11-functions.md

@@ -8,6 +8,8 @@ The workflow model follows the one FME users know: readers, transformers with na
 
 The [3-minute walkthrough](https://youtu.be/hj0xfLBPFTc) builds a workflow by hand, inspects it, lets the agent extend it and shade the map, undoes the agent's turn, then adds a writer and exports the SQL.
 
+**User guide: [danny-db.github.io/geocanvas](https://danny-db.github.io/geocanvas/).** A plain-language guide for GIS analysts, with a page and a screenshot for every transformer.
+
 ## How it works
 
 ![Architecture](docs/architecture.png)
@@ -20,15 +22,16 @@ The [3-minute walkthrough](https://youtu.be/hj0xfLBPFTc) builds a workflow by ha
 
 ## The catalog
 
-There are 31 transformers in nine groups:
-- **Sources and outputs.** Read Table, Create Features, Write Table.
+There are 31 transformers in nine groups, as in the palette. The [user guide](https://danny-db.github.io/geocanvas/transformers/) has a page for each:
+- **Sources.** Create Features, Read Table.
 - **Attributes.** Calculate, Keep, Remove and Rename Attributes, Number Rows.
-- **Filters and routing.** Test Condition, Route by Conditions, Split by Value, Remove Duplicates, Sample Rows, Split by Geometry Type.
-- **Aggregate.** Summary Statistics, Dissolve.
-- **Joins.** Join, Spatial Join, Filter by Location, Nearest Neighbour, Clip.
-- **Geometry.** Buffer, Reproject, Set CRS, Centre Point, Hull, Simplify, Validate Geometry, Explode Parts.
+- **Filters and routing.** Filter by Location, Remove Duplicates, Route by Conditions, Sample Rows, Split by Geometry Type, Split by Value, Test Condition.
+- **Aggregate.** Summary Statistics.
+- **Joins.** Join, Nearest Neighbour, Spatial Join.
+- **Geometry.** Buffer, Centre Point, Clip, Dissolve, Explode Parts, Hull, Reproject, Set Coordinate System, Simplify, Validate Geometry.
 - **Measure.** Measure.
 - **Grids.** H3 Cells.
+- **Outputs.** Write Table.
 
 Distances in metres work on any coordinate system. On longitude and latitude data, each feature is buffered in its own UTM zone and returned in its original SRID.
 
